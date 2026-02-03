@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>금손의 연금술사: 레이저 커팅 마스터 클래스</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #FDFBF7; color: #2D3748; scroll-behavior: smooth; }
+        h1, h2, h3, .serif { font-family: 'Noto Serif KR', serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E0; border-radius: 4px; }
+        .chart-wrapper { position: relative; width: 100%; max-width: 600px; height: 350px; margin: 0 auto; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .gold-gradient { background: linear-gradient(135deg, #ECC94B 0%, #B7791F 100%); }
+    </style>
+    <!-- Chosen Palette: Alchemist's Workshop -->
+    <!-- Application Structure Plan: Thematic Dashboard with Interactive Timeline -->
+    <!-- Visualization & Content Choices: Chart.js for parameter mapping, JS for curriculum tabs. NO SVG. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased">
+    <nav class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <span class="text-2xl font-bold serif text-yellow-800">✨ 금손의 연금술사</span>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#roadmap" class="text-gray-600 hover:text-yellow-700 transition">로드맵</a>
+                    <a href="#curriculum" class="text-gray-600 hover:text-yellow-700 transition">커리큘럼</a>
+                    <a href="#simulation" class="text-gray-600 hover:text-yellow-700 transition">파라미터</a>
+                    <a href="#artifacts" class="text-gray-600 hover:text-yellow-700 transition">제작물</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="bg-[#FFFBEB] py-16 md:py-24 border-b border-yellow-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 sm:text-6xl mb-6 leading-tight">
+                <span class="block text-yellow-800">상상을 제품으로 연성하는</span>
+                <span class="block text-yellow-600">레이저 커팅 실무 과정</span>
+            </h1>
+            <p class="mt-3 max-w-2xl mx-auto text-gray-600 text-lg md:text-xl">
+                단순 조작을 넘어 <strong>판매 가능한 수준</strong>의 시제품 데이터를 설계하는 디자인 엔지니어링 교육.
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="#curriculum" class="px-8 py-3 rounded-md text-white bg-yellow-700 hover:bg-yellow-800 shadow-lg transition transform hover:scale-105">커리큘럼 보기</a>
+                <a href="#tips" class="px-8 py-3 rounded-md text-yellow-800 bg-yellow-100 hover:bg-yellow-200 transition">비밀 팁</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-gray-900 serif">메이커 성장 로드맵</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-12 text-left">
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 card-hover">
+                    <div class="h-10 w-10 flex items-center justify-center bg-yellow-600 text-white rounded mb-4 font-bold shadow-sm">1</div>
+                    <h3 class="text-xl font-bold mb-2">베이직 연금술</h3>
+                    <p class="text-gray-600 text-sm">일러스트 기초 및 레이저 원리 이해. 첫 시제품(키링) 완성.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl border-2 border-yellow-400 shadow-lg card-hover">
+                    <div class="h-10 w-10 flex items-center justify-center gold-gradient text-white rounded mb-4 font-bold shadow-sm">2</div>
+                    <h3 class="text-xl font-bold mb-2">굿즈 연금술</h3>
+                    <p class="text-gray-600 text-sm">입체 구조 설계 및 복합 재료 활용. 무드등 제작.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 card-hover">
+                    <div class="h-10 w-10 flex items-center justify-center bg-gray-700 text-white rounded mb-4 font-bold shadow-sm">3</div>
+                    <h3 class="text-xl font-bold mb-2">비즈니스 연금술</h3>
+                    <p class="text-gray-600 text-sm">상품화 및 단가 최적화. B2B 시장 진입 전략.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="py-16 bg-[#FDFBF7]">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-extrabold serif mb-10 text-center">6주 완성 실전 커리큘럼</h2>
+            <div class="flex flex-col md:flex-row bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                <div class="md:w-1/4 bg-gray-50 border-r border-gray-200" id="week-nav"></div>
+                <div class="md:w-3/4 p-8 md:p-12 min-h-[400px] flex flex-col justify-center" id="week-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulation" class="py-16 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            <div>
+                <h2 class="text-3xl font-extrabold serif mb-4">파라미터의 연금술</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">속도(Speed)와 파워(Power)의 최적 균형을 시각화한 차트입니다. 재료에 따라 달라지는 황금비를 찾아보세요.</p>
+                <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500 text-sm text-yellow-900 mb-4">
+                    <strong>황금 법칙:</strong> 커팅은 저속 고출력, 각인은 고속 저출력이 기본입니다.
+                </div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 flex items-center justify-center shadow-inner">
+                <div class="chart-wrapper"><canvas id="parameterChart"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="artifacts" class="py-16 bg-[#FDFBF7]">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold serif mb-12">제작 아티팩트</h2>
+            <div class="grid md:grid-cols-2 gap-10 text-left">
+                <div class="bg-white rounded-xl shadow p-8 border border-gray-100 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-yellow-800">Item A: 이니셜 키링</h3>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> 텍스트 아웃라인 생성</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> Offset Path 외곽 확장</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> 아크릴 3mm 커팅 실습</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl shadow p-8 border-2 border-yellow-200 relative card-hover">
+                    <div class="absolute top-4 right-4 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">BEST</div>
+                    <h3 class="text-xl font-bold mb-4 text-yellow-800">Item B: 캐릭터 무드등</h3>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> 패스파인더 복합 설계</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> 비트맵 벡터화(Image Trace)</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> 0.1mm 공차 조립 설계</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" class="py-16 bg-white border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4" id="accordion-container">
+            <h2 class="text-3xl font-extrabold text-center serif mb-10">연금술사의 비밀 노트</h2>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-12 text-center">
+        <p class="serif text-2xl font-bold text-yellow-500 mb-2">The Maker's Alchemist</p>
+        <p class="text-gray-400 text-sm mb-6">"디자인은 머리로 하고, 연금술은 데이터로 완성한다."</p>
+        <p class="text-xs text-gray-500 tracking-widest">&copy; 2026 금손의 연금술사. 용산 시제품제작소 (디지털대장간)</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const curriculumData = [
+                { week: 1, title: "레이저의 언어: 벡터 기초", theory: "레이저 커팅기는 선(Path)을 따라 움직입니다. 벡터와 비트맵의 차이를 배웁니다.", practice: "일러스트 환경 설정 및 선/면 구분.", homework: "폰트 속성 이해 및 이름 쓰기" },
+                { week: 2, title: "도형의 재구성: 패스파인더", theory: "모든 형태는 기본 도형의 합과 차입니다. 논리적 설계를 익힙니다.", practice: "Pathfinder 패널 Unite/Minus Front 실습.", homework: "도형 조합 캐릭터 실루엣 제작" },
+                { week: 3, title: "정교한 설계: 펜툴과 오프셋", theory: "제품 두께를 확보하는 Offset Path와 텍스트 아웃라인 기술을 배웁니다.", practice: "폰트 깨기 및 2mm 테두리 생성.", homework: "일체형 이니셜 도안 완성" },
+                { week: 4, title: "데이터 분리: 레이어와 공차", theory: "색상별 가공 명령(Red=Cut, Black=Engrave)과 0.1mm 공차를 배웁니다.", practice: "레이어 관리 및 조립 부위 설계.", homework: "키링 최종 데이터 검수" },
+                { week: 5, title: "비트맵의 연금술: 이미지 추적", theory: "JPG/PNG를 벡터로 바꾸는 Image Trace를 통해 드로잉 한계를 넘습니다.", practice: "실루엣 추출 및 무드등 하단 탭 설계.", homework: "캐릭터 무드등 도안 완성" },
+                { week: 6, title: "실전 제작: 장비 가동", theory: "용산 시제품제작소 장비 운용 및 초점 조절법을 익힙니다.", practice: "아크릴 출력 및 후가공.", homework: "결과물 촬영 및 리뷰" }
+            ];
+            const tipsData = [
+                { title: "중첩된 선 제거 (Double Lines)", content: "눈에는 한 줄로 보이지만 선이 겹쳐 있으면 레이저가 두 번 지나가며 재료를 태웁니다. <strong>Ctrl+Y</strong> 모드에서 중첩된 패스를 반드시 정리하세요." },
+                { title: "모든 폰트는 아웃라인화", content: "작업 완료 후 반드시 <strong>Shift+Ctrl+O</strong>를 눌러 폰트를 도형으로 변환해야 합니다. 그렇지 않으면 장비 PC에서 서식이 깨질 수 있습니다." },
+                { title: "이미지 추적 임계값 조절", content: "Image Trace 시 <strong>Threshold</strong> 값을 높이면 실루엣이 두꺼워지고 낮추면 얇아집니다. 적정 수치를 찾는 것이 고퀄리티 도안의 핵심입니다." },
+                { title: "RGB 전용 컬러 세팅", content: "디지털대장간 장비는 정확한 RGB 값을 인식합니다. <strong>Red(255, 0, 0)</strong>와 <strong>Black(0, 0, 0)</strong> 값을 수동으로 입력했는지 확인하세요." }
+            ];
+
+            const nav = document.getElementById('week-nav');
+            const content = document.getElementById('week-content');
+            let currentWeek = 1;
+
+            function updateUI() {
+                nav.innerHTML = curriculumData.map(d => `
+                    <button onclick="changeWeek(${d.week})" class="w-full text-left px-6 py-4 border-l-4 transition flex items-center justify-between ${d.week===currentWeek?'bg-yellow-50 border-yellow-500 font-bold text-yellow-900':'border-transparent text-gray-500 hover:bg-gray-50 hover:text-gray-900'}">
+                        <span>${d.week}주차</span>
+                        ${d.week===currentWeek?'<span class="text-xs">▶</span>':''}
+                    </button>
+                `).join('');
+                const d = curriculumData.find(w => w.week === currentWeek);
+                content.innerHTML = `
+                    <div class="animate-fadeIn">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900 border-b-2 border-yellow-100 pb-2">${d.title}</h3>
+                        <div class="space-y-6 text-gray-700">
+                            <p><strong class="text-yellow-800">📖 이론:</strong> ${d.theory}</p>
+                            <p><strong class="text-yellow-800">💻 실습:</strong> ${d.practice}</p>
+                            <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-100 shadow-sm leading-relaxed">
+                                <strong class="text-yellow-900 block mb-1">🏠 이번 주 과제</strong>
+                                ${d.homework}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            window.changeWeek = (w) => { currentWeek = w; updateUI(); };
+            updateUI();
+
+            const tipContainer = document.getElementById('accordion-container');
+            tipsData.forEach((t, i) => {
+                const d = document.createElement('div');
+                d.className = "mb-4 border border-gray-100 rounded-lg shadow-sm";
+                d.innerHTML = `
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full p-5 text-left font-bold bg-gray-50 hover:bg-gray-100 flex justify-between items-center transition">
+                        <span>💡 ${t.title}</span>
+                        <span class="text-gray-400">▼</span>
+                    </button>
+                    <div class="hidden p-5 text-sm text-gray-600 border-t bg-white leading-relaxed">
+                        ${t.content}
+                    </div>
+                `;
+                tipContainer.appendChild(d);
+            });
+
+            new Chart(document.getElementById('parameterChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        { label: 'Cutting (절단)', data: [{x:10,y:95},{x:15,y:90},{x:8,y:98},{x:20,y:92}], backgroundColor: '#EF4444', pointRadius: 6 },
+                        { label: 'Engraving (각인)', data: [{x:80,y:20},{x:90,y:15},{x:70,y:25},{x:85,y:10}], backgroundColor: '#1A202C', pointRadius: 6 }
+                    ]
+                },
+                options: { 
+                    maintainAspectRatio:false, 
+                    scales:{
+                        x:{title:{display:true,text:'Speed (속도) %'}, min:0, max:100},
+                        y:{title:{display:true,text:'Power (파워) %'}, min:0, max:100}
+                    },
+                    plugins: { legend: { position: 'top' } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
